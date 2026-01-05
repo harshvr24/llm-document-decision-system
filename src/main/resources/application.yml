@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: llm-document-decision-system
+
+logging:
+  level:
+    root: INFO
+    com.decision.llm: INFO
+
+# ===============================
+# LLM CONFIGURATION
+# ===============================
+llm:
+  mode: mock              # <-- CHANGE TO 'openai' WHEN NEEDED
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.0
+  timeout-ms: 20000
+
+# ===============================
+# EMBEDDING CONFIGURATION
+# ===============================
+embedding:
+  provider: openai
+  model: text-embedding-3-large
+  timeout-ms: 10000
+
+# ===============================
+# CHUNKING CONFIGURATION
+# ===============================
+chunking:
+  chunk-size: 500
+  chunk-overlap: 100
+
+# ===============================
+# SEMANTIC SEARCH CONFIGURATION
+# ===============================
+semantic-search:
+  similarity-metric: cosine
+  top-k: 5
+  min-similarity-score: 0.75
+
+# ===============================
+# MANAGEMENT / METRICS
+# ===============================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
